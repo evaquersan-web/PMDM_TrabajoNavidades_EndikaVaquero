@@ -9,6 +9,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.trabajonavidades_endikavaquero.ui.theme.TrabajoNavidades_EndikaVaqueroTheme
@@ -18,30 +23,17 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            TrabajoNavidades_EndikaVaqueroTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
+            Pantalla(cuadros = sampleCuadros)
         }
     }
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+fun Pantalla (cuadros: List<Cuadros>){
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    TrabajoNavidades_EndikaVaqueroTheme {
-        Greeting("Android")
-    }
+    var blancoNegro by remember { mutableStateOf(false) }
+    var cuadroSelecionado by remember { mutableStateOf<Int>(0) }
+    val favorito = remember { mutableStateListOf<Int>() }
+
+
 }
